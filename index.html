@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eco Track - Instalação</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Variáveis de cores */
+        :root {
+            --primary-green: #2E7D32;
+            --dark-green: #1B5E20;
+            --light-green: #4CAF50;
+            --white: #FFFFFF;
+            --black: #000000;
+            --gray: #f5f5f5;
+            --animation-timing: 0.3s;
+        }
+        
+        /* Estilos gerais */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--dark-green) 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: var(--white);
+            overflow-x: hidden;
+        }
+        
+        /* Container principal */
+        .container {
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        /* Logo e título */
+        .logo-container {
+            margin-bottom: 30px;
+            animation: bounceIn 2s ease-in-out;
+        }
+        
+        .logo {
+            width: 120px;
+            height: 120px;
+            background: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            animation: pulse 2s infinite;
+        }
+        
+        .logo i {
+            font-size: 60px;
+            color: var(--primary-green);
+        }
+        
+        .app-name {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--white);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            margin-bottom: 10px;
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            color: rgba(255,255,255,0.9);
+            font-weight: 300;
+        }
+        
+        /* Conteúdo principal */
+        .main-content {
+            background: var(--white);
+            border-radius: 25px;
+            padding: 30px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            color: var(--black);
+            animation: scaleIn 1.2s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .main-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--light-green), var(--primary-green), var(--dark-green));
+            animation: flowLine 3s infinite linear;
+        }
+        
+        .welcome-text {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary-green);
+            margin-bottom: 20px;
+            animation: slideInLeft 1s ease-out;
+        }
+        
+        .description {
+            font-size: 1.1rem;
+            color: var(--black);
+            margin-bottom: 25px;
+            line-height: 1.6;
+            animation: slideInRight 1s ease-out;
+        }
+        
+        /* Recursos */
+        .features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 30px;
+            animation: fadeIn 1.5s ease-out;
+        }
+        
+        .feature {
+            background: var(--gray);
+            padding: 15px;
+            border-radius: 15px;
+            text-align: center;
+            border: 2px solid var(--light-green);
+            transition: transform var(--animation-timing);
+        }
+        
+        .feature:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: var(--primary-green);
+        }
+        
+        .feature-text {
+            font-size: 0.9rem;
+            color: var(--black);
+        }
+        
+        /* Botão de instalação */
+        .install-btn {
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--dark-green) 100%);
+            color: var(--white);
+            border: none;
+            padding: 18px 40px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(46, 125, 50, 0.4);
+            animation: pulse 2s infinite;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            width: 100%;
+        }
+        
+        .install-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(46, 125, 50, 0.6);
+        }
+        
+        .install-btn:active {
+            transform: translateY(-1px);
+        }
+        
+        /* Instruções */
+        .instructions {
+            margin-top: 25px;
+            font-size: 0.9rem;
+            color: var(--black);
+            background: var(--gray);
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 4px solid var(--primary-green);
+            animation: fadeIn 2s ease-out;
+            text-align: left;
+        }
+        
+        .instructions h3 {
+            color: var(--primary-green);
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .instructions ol {
+            padding-left: 20px;
+        }
+        
+        .instructions li {
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+        
+        /* Animações ecológicas */
+        .eco-animation {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        
+        .leaf {
+            font-size: 2.5rem;
+            color: var(--light-green);
+            animation: bounce 2s infinite alternate;
+        }
+        
+        .leaf:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+        
+        .leaf:nth-child(3) {
+            animation-delay: 1s;
+        }
+        
+        /* Dispositivos */
+        .devices {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 25px;
+            animation: fadeIn 2s ease-out;
+        }
+        
+        .device {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .device-icon {
+            font-size: 2.5rem;
+            color: var(--white);
+        }
+        
+        .device-text {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.9);
+        }
+        
+        /* Animações */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes bounceIn {
+            0% {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.1);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        
+        @keyframes scaleIn {
+            from {
+                transform: scale(0.9);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        
+        @keyframes slideInLeft {
+            from {
+                transform: translateX(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        @keyframes slideInRight {
+            from {
+                transform: translateX(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 5px 15px rgba(46, 125, 50, 0.4);
+            }
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 8px 25px rgba(46, 125, 50, 0.6);
+            }
+            100% {
+                transform: scale(1);
+                box-shadow: 0 5px 15px rgba(46, 125, 50, 0.4);
+            }
+        }
+        
+        @keyframes bounce {
+            from {
+                transform: translateY(0);
+            }
+            to {
+                transform: translateY(-15px);
+            }
+        }
+        
+        @keyframes flowLine {
+            0% {
+                background-position: -100% 0;
+            }
+            100% {
+                background-position: 200% 0;
+            }
+        }
+        
+        /* Responsividade para tablets */
+        @media (max-width: 768px) {
+            .container {
+                max-width: 90%;
+            }
+            
+            .app-name {
+                font-size: 2.2rem;
+            }
+            
+            .welcome-text {
+                font-size: 1.6rem;
+            }
+        }
+        
+        /* Responsividade para celulares */
+        @media (max-width: 480px) {
+            .features {
+                grid-template-columns: 1fr;
+            }
+            
+            .app-name {
+                font-size: 2rem;
+            }
+            
+            .welcome-text {
+                font-size: 1.4rem;
+            }
+            
+            .description {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo-container">
+            <div class="logo">
+                <i class="fas fa-leaf"></i>
+            </div>
+            <h1 class="app-name">Eco Track</h1>
+            <p class="tagline">Conscientização e sustentabilidade na palma da sua mão</p>
+        </div>
+
+        <div class="main-content">
+            <h2 class="welcome-text">Bem-vindo ao Eco Track</h2>
+            <p class="description">
+                Acompanhe seu impacto ambiental, receba dicas de sustentabilidade e faça a diferença pelo planeta com nosso aplicativo inovador.
+            </p>
+
+            <div class="features">
+                <div class="feature">
+                    <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+                    <div class="feature-text">Monitoramento de Pegada de Carbono</div>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon"><i class="fas fa-recycle"></i></div>
+                    <div class="feature-text">Dicas de Reciclagem</div>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+                    <div class="feature-text">Economia de Energia</div>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon"><i class="fas fa-trophy"></i></div>
+                    <div class="feature-text">Desafios Sustentáveis</div>
+                </div>
+            </div>
+
+            <button class="install-btn" onclick="initiateInstallation()">
+                <i class="fas fa-download"></i> Instalar APK
+            </button>
+
+            <div class="instructions">
+                <h3>Como instalar:</h3>
+                <ol>
+                    <li>Clique no botão "Instalar APK" acima</li>
+                    <li>Permita a instalação de aplicativos de fontes desconhecidas nas configurações do seu dispositivo quando solicitado</li>
+                    <li>Aguarde o download e a instalação do aplicativo</li>
+                    <li>Abra o Eco Track e comece sua jornada sustentável!</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="eco-animation">
+            <div class="leaf">🌱</div>
+            <div class="leaf">🌍</div>
+            <div class="leaf">♻️</div>
+        </div>
+        
+        <div class="devices">
+            <div class="device">
+                <div class="device-icon"><i class="fas fa-mobile-alt"></i></div>
+                <div class="device-text">Smartphones</div>
+            </div>
+            <div class="device">
+                <div class="device-icon"><i class="fas fa-tablet-alt"></i></div>
+                <div class="device-text">Tablets</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Função para iniciar a instalação
+        function initiateInstallation() {
+            // Verifica se é um dispositivo móvel
+            const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+            
+            if (isMobile) {
+                // Simula o download do APK (substitua pela URL real do seu APK)
+                simulateAPKDownload();
+            } else {
+                alert('Por favor, acesse este site pelo seu smartphone ou tablet para instalar o aplicativo.');
+            }
+        }
+        
+        // Função para simular o download do APK
+        function simulateAPKDownload() {
+            // Cria um elemento de link temporário
+            const link = document.createElement('a');
+            // Substitua pelo link real do seu APK
+            link.href = 'https://exemplo.com/eco-track.apk'; 
+            link.download = 'EcoTrack.apk';
+            link.style.display = 'none';
+            
+            // Adiciona ao documento e simula o clique
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            // Mostra mensagem de sucesso
+            alert('Download iniciado! Quando terminar, abra o arquivo para instalar o aplicativo.');
+        }
+        
+        // Adiciona efeitos interativos aos elementos
+        document.addEventListener('DOMContentLoaded', function() {
+            const features = document.querySelectorAll('.feature');
+            const installBtn = document.querySelector('.install-btn');
+            
+            // Adiciona efeitos de hover aos recursos
+            features.forEach(feature => {
+                feature.addEventListener('mouseenter', function() {
+                    this.style.boxShadow = '0 10px 20px rgba(0,0,0,0.1)';
+                });
+                
+                feature.addEventListener('mouseleave', function() {
+                    this.style.boxShadow = 'none';
+                });
+            });
+            
+            // Adiciona efeito de loading no botão de instalação
+            installBtn.addEventListener('click', function() {
+                this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Instalando...';
+                
+                // Restaura o texto original após 3 segundos
+                setTimeout(() => {
+                    this.innerHTML = '<i class="fas fa-download"></i> Instalar APK';
+                }, 3000);
+            });
+        });
+    </script>
+</body>
+</html>
